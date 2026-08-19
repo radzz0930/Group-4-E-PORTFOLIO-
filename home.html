@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>E-Portfolio | Group 4</title>
+
+    <style>
+
+        /* =================================
+           BASIC SETTINGS
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 15%,
+                    #ff4fd8 0 25px,
+                    transparent 55px
+                ),
+
+                radial-gradient(
+                    circle at 25% 30%,
+                    #ffd92f 0 30px,
+                    transparent 65px
+                ),
+
+                radial-gradient(
+                    circle at 45% 12%,
+                    #55eaff 0 28px,
+                    transparent 65px
+                ),
+
+                radial-gradient(
+                    circle at 70% 25%,
+                    #ff7b22 0 30px,
+                    transparent 65px
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    #6cff4f 0 25px,
+                    transparent 60px
+                ),
+
+                radial-gradient(
+                    circle at 15% 65%,
+                    #7c5cff 0 30px,
+                    transparent 65px
+                ),
+
+                radial-gradient(
+                    circle at 38% 80%,
+                    #ff4fd8 0 28px,
+                    transparent 60px
+                ),
+
+                radial-gradient(
+                    circle at 65% 65%,
+                    #2eeaff 0 30px,
+                    transparent 65px
+                ),
+
+                radial-gradient(
+                    circle at 85% 85%,
+                    #ffd92f 0 28px,
+                    transparent 60px
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #42105f,
+                    #741c91,
+                    #45116b,
+                    #8b238f,
+                    #3b155c
+                );
+
+            color: white;
+
+            overflow-x: hidden;
+
+            position: relative;
+        }
+
+
+        /* =================================
+           BACKGROUND GLOW
+        ================================= */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            background:
+
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(255, 70, 220, 0.35) 0 18px,
+                    transparent 45px
+                ),
+
+                radial-gradient(
+                    circle at 35% 45%,
+                    rgba(0, 230, 255, 0.3) 0 20px,
+                    transparent 50px
+                ),
+
+                radial-gradient(
+                    circle at 75% 35%,
+                    rgba(255, 210, 40, 0.35) 0 20px,
+                    transparent 50px
+                ),
+
+                radial-gradient(
+                    circle at 85% 75%,
+                    rgba(100, 255, 80, 0.3) 0 20px,
+                    transparent 50px
+                );
+
+            filter: blur(5px);
+        }
+
+
+        /* =================================
+           BACK BUTTON
+        ================================= */
+
+        .back {
+
+            position: fixed;
+
+            top: 20px;
+
+            left: 25px;
+
+            color: #5145CD;
+
+            background: #FFD83D;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            padding: 6px 14px;
+
+            border: 2px solid white;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 4px 10px
+                rgba(0, 0, 0, 0.3);
+
+            z-index: 100;
+
+            transition: 0.3s ease;
+        }
+
+
+        .back:hover {
+
+            background: #EF524C;
+
+            color: white;
+
+            transform: scale(1.05);
+        }
+
+
+        /* =================================
+           NAVIGATION
+        ================================= */
+
+        nav {
+
+            width: 100%;
+
+            padding: 20px 6%;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            align-items: center;
+
+            background:
+                rgba(81, 69, 205, 0.25);
+
+            backdrop-filter: blur(10px);
+
+            position: relative;
+
+            z-index: 50;
+        }
+
+
+        nav ul {
+
+            display: flex;
+
+            gap: 25px;
+
+            list-style: none;
+        }
+
+
+        nav ul li a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            transition: 0.3s ease;
+
+            cursor: pointer;
+        }
+
+
+        nav ul li a:hover {
+
+            color: #FFD83D;
+
+            text-shadow:
+                0 0 10px
+                rgba(255,216,61,0.8);
+        }
+
+
+        nav ul li a.active {
+
+            color: #FFD83D;
+
+            text-shadow:
+                0 0 10px
+                rgba(255, 216, 61, 0.9);
+        }
+
+
+        /* =================================
+           HOME SECTION
+        ================================= */
+
+        .home {
+
+            min-height:
+                calc(100vh - 75px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px 20px;
+        }
+
+
+        /* =================================
+           HOME GALLERY
+        ================================= */
+
+        .home-gallery {
+
+            width: 100%;
+
+            max-width: 1000px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(6, 1fr);
+
+            column-gap: 200px;
+
+            row-gap: 50px;
+
+            justify-items: center;
+
+            align-items: start;
+        }
+
+
+        /* =================================
+           HOME ITEMS
+        ================================= */
+
+        .home-item {
+
+            width: 180px;
+
+            height: 220px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            border-radius: 25px;
+
+            padding: 10px;
+
+            overflow: visible;
+        }
+
+
+        .home-item::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -40px;
+
+            border-radius: 50%;
+
+            z-index: 0;
+
+            filter: blur(18px);
+
+            opacity: 0.9;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 20%,
+                    var(--c1) 0 25px,
+                    transparent 70px
+                ),
+
+                radial-gradient(
+                    circle at 75% 25%,
+                    var(--c2) 0 30px,
+                    transparent 75px
+                ),
+
+                radial-gradient(
+                    circle at 30% 75%,
+                    var(--c1) 0 35px,
+                    transparent 80px
+                ),
+
+                radial-gradient(
+                    circle at 80% 75%,
+                    var(--c2) 0 25px,
+                    transparent 70px
+                ),
+
+                radial-gradient(
+                    circle at 50% 50%,
+                    var(--c3) 0 45px,
+                    transparent 90px
+                );
+        }
+
+
+        .home-item a {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .home-item img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            display: block;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+
+        .home-item:hover img {
+
+            transform: scale(1.06);
+        }
+
+
+        /* =================================
+           DOCUMENTATION TITLES
+        ================================= */
+
+        .documentation-item {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            padding: 0;
+
+            height: 250px;
+        }
+
+
+        .documentation-title {
+
+            width: 180px;
+
+            margin-bottom: 10px;
+
+            font-family:
+                "Segoe Print",
+                "Comic Sans MS",
+                cursive;
+
+            font-size: 27px;
+
+            font-weight: bold;
+
+            line-height: 1;
+
+            color: #FFD83D;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            text-shadow:
+                3px 3px 0 #5145CD,
+                0 0 8px
+                rgba(255, 255, 255, 0.8);
+
+            position: relative;
+
+            z-index: 5;
+
+            left: -40px;
+        }
+
+
+        .home-item:nth-child(1)
+        .documentation-title {
+            left: -40px;
+        }
+
+        .home-item:nth-child(2)
+        .documentation-title {
+            left: 5px;
+        }
+
+        .home-item:nth-child(3)
+        .documentation-title {
+            left: 0;
+        }
+
+        .home-item:nth-child(4)
+        .documentation-title {
+            left: 2px;
+        }
+
+        .home-item:nth-child(5)
+        .documentation-title {
+            left: -10px;
+        }
+
+
+        /* =================================
+           EMOTION COLORS
+        ================================= */
+
+        .home-item:nth-child(1) {
+
+            --c1: #FFD83D;
+            --c2: #FFF176;
+            --c3: #FFB300;
+
+            grid-column: 1 / 3;
+        }
+
+
+        .home-item:nth-child(2) {
+
+            --c1: #2196F3;
+            --c2: #64B5F6;
+            --c3: #00E5FF;
+
+            grid-column: 3 / 5;
+        }
+
+
+        .home-item:nth-child(3) {
+
+            --c1: #FF1744;
+            --c2: #FF5252;
+            --c3: #FF8A65;
+
+            grid-column: 5 / 7;
+        }
+
+
+        .home-item:nth-child(4) {
+
+            --c1: #76FF03;
+            --c2: #00E676;
+            --c3: #B2FF59;
+
+            grid-column: 2 / 4;
+        }
+
+
+        .home-item:nth-child(5) {
+
+            --c1: #7C4DFF;
+            --c2: #B388FF;
+            --c3: #E040FB;
+
+            grid-column: 4 / 6;
+        }
+
+
+        /* =================================
+           ABOUT PAGE
+        ================================= */
+
+        .about-page {
+
+            display: none;
+
+            min-height:
+                calc(100vh - 75px);
+
+            width: 100%;
+
+            padding: 50px 20px 70px;
+        }
+
+
+        .about-page.show {
+
+            display: block;
+
+            animation:
+                pageAppear 0.5s ease;
+        }
+
+
+        .about-container {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            margin: auto;
+
+            padding: 40px;
+
+            background:
+                rgba(255,255,255,0.16);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.4);
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(12px);
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.25);
+        }
+
+
+        .about-container h1 {
+
+            text-align: center;
+
+            color: #FFD83D;
+
+            font-size:
+                clamp(35px, 7vw, 60px);
+
+            margin-bottom: 35px;
+
+            text-shadow:
+                3px 3px 0 #5145CD;
+        }
+
+
+        .about-box {
+
+            margin-bottom: 25px;
+
+            padding: 25px;
+
+            background:
+                rgba(255,255,255,0.12);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.3);
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,0.15);
+
+            transition: 0.3s ease;
+        }
+
+
+        .about-box:hover {
+
+            transform:
+                translateY(-5px);
+
+            background:
+                rgba(255,255,255,0.2);
+        }
+
+
+        .about-box h2 {
+
+            color: #FFD83D;
+
+            margin-bottom: 12px;
+
+            font-size: 25px;
+
+            text-shadow:
+                2px 2px 0 #5145CD;
+        }
+
+
+        .about-box p {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            color: white;
+        }
+
+
+        .about-box strong {
+
+            color: #FFD83D;
+        }
+
+
+        /* =================================
+           MEMBERS PAGE
+        ================================= */
+
+        .members-page {
+
+            display: none;
+
+            min-height:
+                calc(100vh - 75px);
+
+            width: 100%;
+        }
+
+
+        .members-page.show {
+
+            display: block;
+
+            animation:
+                pageAppear 0.5s ease;
+        }
+
+
+        .member-content {
+
+            min-height:
+                calc(100vh - 75px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 20px;
+        }
+
+
+        .member-content h1 {
+
+            font-size:
+                clamp(35px, 7vw, 60px);
+
+            color: #FFD83D;
+
+            margin-bottom: 35px;
+
+            text-shadow:
+                3px 3px 0 #5145CD;
+        }
+
+
+        .member-gallery {
+
+            width: 100%;
+
+            max-width: 1500px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .member-card {
+
+            width: 280px;
+
+            height: 420px;
+
+            overflow: hidden;
+
+            border-radius: 12px;
+
+            border: 3px solid white;
+
+            background:
+                rgba(255,255,255,0.2);
+
+            box-shadow:
+                0 6px 15px
+                rgba(0,0,0,0.3);
+
+            transition: 0.3s ease;
+        }
+
+
+        .member-card:hover {
+
+            transform:
+                translateY(-8px)
+                scale(1.04);
+
+            box-shadow:
+                0 12px 25px
+                rgba(0,0,0,0.35);
+        }
+
+
+        .member-card img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* =================================
+           PAGE APPEAR
+        ================================= */
+
+        @keyframes pageAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =================================
+           MARBLE PAGE TRANSITION
+        ================================= */
+
+        .marble-transition {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 99999;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.2s ease;
+        }
+
+
+        .marble-transition.active {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        .transition-marble {
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            transform: scale(0);
+
+            opacity: 0;
+        }
+
+
+        /* JOY */
+
+        .transition-marble:nth-child(1) {
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #fff176,
+                    #ffd83d 45%,
+                    #ff9800
+                );
+
+            left: 5%;
+            top: 10%;
+        }
+
+
+        /* SADNESS */
+
+        .transition-marble:nth-child(2) {
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #90caf9,
+                    #2196f3 45%,
+                    #1565c0
+                );
+
+            left: 70%;
+            top: 5%;
+        }
+
+
+        /* ANGER */
+
+        .transition-marble:nth-child(3) {
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #ff8a80,
+                    #ff1744 45%,
+                    #b71c1c
+                );
+
+            left: 40%;
+            top: 65%;
+        }
+
+
+        /* DISGUST */
+
+        .transition-marble:nth-child(4) {
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #ccff90,
+                    #76ff03 45%,
+                    #2e7d32
+                );
+
+            left: 80%;
+            top: 55%;
+        }
+
+
+        /* FEAR */
+
+        .transition-marble:nth-child(5) {
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    #d1b3ff,
+                    #7c4dff 45%,
+                    #311b92
+                );
+
+            left: 15%;
+            top: 65%;
+        }
+
+
+        .marble-transition.active
+        .transition-marble {
+
+            animation:
+                smoothMarble
+                1s
+                cubic-bezier(0.22,1,0.36,1)
+                forwards;
+        }
+
+
+        .marble-transition.active
+        .transition-marble:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+
+        .marble-transition.active
+        .transition-marble:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+
+        .marble-transition.active
+        .transition-marble:nth-child(3) {
+            animation-delay: 0.30s;
+        }
+
+
+        .marble-transition.active
+        .transition-marble:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+
+        .marble-transition.active
+        .transition-marble:nth-child(5) {
+            animation-delay: 0.60s;
+        }
+
+
+        @keyframes smoothMarble {
+
+            0% {
+
+                transform:
+                    scale(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            15% {
+
+                transform:
+                    scale(1.2)
+                    rotate(20deg);
+
+                opacity: 1;
+            }
+
+            35% {
+
+                transform:
+                    scale(3)
+                    rotate(60deg);
+
+                opacity: 1;
+            }
+
+            55% {
+
+                transform:
+                    scale(6)
+                    rotate(120deg);
+
+                opacity: 1;
+            }
+
+            75% {
+
+                transform:
+                    scale(10)
+                    rotate(200deg);
+
+                opacity: 1;
+            }
+
+            100% {
+
+                transform:
+                    scale(18)
+                    rotate(360deg);
+
+                opacity: 1;
+            }
+        }
+        /* =================================
+   HOME / ABOUT / MEMBERS TRANSITION
+================================= */
+
+#homeSection,
+#aboutSection,
+#membersSection {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+        /* =================================
+           TABLET
+        ================================= */
+
+        @media (max-width: 768px) {
+
+            nav {
+
+                padding-top: 70px;
+
+                justify-content: center;
+            }
+
+
+            nav ul {
+
+                gap: 18px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .home-gallery {
+
+                column-gap: 30px;
+            }
+
+
+            .home-item {
+
+                width: 150px;
+            }
+
+
+            .documentation-title {
+
+                width: 150px;
+
+                font-size: 16px;
+            }
+
+
+            .member-card {
+
+                width: 200px;
+
+                height: 300px;
+            }
+
+
+            .about-container {
+
+                padding: 25px;
+            }
+        }
+
+
+        /* =================================
+           CELLPHONE
+        ================================= */
+
+        @media (max-width: 480px) {
+
+            .back {
+
+                top: 15px;
+
+                left: 15px;
+
+                font-size: 13px;
+
+                padding: 5px 12px;
+            }
+
+
+            nav {
+
+                padding-top: 65px;
+            }
+
+
+            nav ul {
+
+                gap: 12px;
+            }
+
+
+            nav ul li a {
+
+                font-size: 14px;
+            }
+
+
+            .documentation-title {
+
+                font-size: 15px;
+
+                letter-spacing: 0.5px;
+
+                width: 140px;
+            }
+
+
+            .home-item {
+
+                width: 140px;
+            }
+
+
+            .about-page {
+
+                padding:
+                    30px 15px 50px;
+            }
+
+
+            .about-container {
+
+                padding: 20px;
+
+                border-radius: 22px;
+            }
+
+
+            .about-box {
+
+                padding: 18px;
+            }
+
+
+            .about-box h2 {
+
+                font-size: 21px;
+            }
+
+
+            .about-box p {
+
+                font-size: 14px;
+
+                line-height: 1.6;
+            }
+
+
+            .member-content {
+
+                padding:
+                    30px 15px;
+            }
+
+
+            .member-content h1 {
+
+                margin-bottom: 25px;
+            }
+
+
+            .member-gallery {
+
+                gap: 15px;
+            }
+
+
+            .member-card {
+
+                width: 90%;
+
+                max-width: 300px;
+
+                height: auto;
+
+                aspect-ratio: 1.6 / 1;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         MARBLE TRANSITION
+    ================================= -->
+
+    <div class="marble-transition"
+         id="marbleTransition">
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+    </div>
+
+
+    <!-- =================================
+         BACK BUTTON
+    ================================= -->
+
+    <a href="index.html"
+       class="back">
+
+        ← Back
+
+    </a>
+
+
+    <!-- =================================
+         NAVIGATION
+    ================================= -->
+
+    <nav>
+
+        <ul>
+
+            <li>
+
+                <a href="#"
+                   id="homeLink"
+                   class="active">
+
+                    Home
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="#"
+                   id="aboutLink">
+
+                    About
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="#"
+                   id="membersLink">
+
+                    Members
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- =================================
+         HOME
+    ================================= -->
+
+    <section class="home"
+             id="homeSection">
+
+        <div class="home-gallery">
+
+
+            <!-- JOY -->
+
+            <div class="home-item documentation-item">
+
+                <div class="documentation-title">
+                    DOCUMENTATIONS
+                </div>
+
+                <a href="joy.html">
+
+                    <img src="image/joy.png"
+                         alt="Joy">
+
+                </a>
+
+            </div>
+
+
+            <!-- SADNESS -->
+
+            <div class="home-item documentation-item">
+
+                <div class="documentation-title">
+                    ACTIVITIES
+                </div>
+
+                <a href="sadness.html">
+
+                    <img src="image/sadness.png"
+                         alt="Sadness">
+
+                </a>
+
+            </div>
+
+
+            <!-- ANGER -->
+
+            <div class="home-item documentation-item">
+
+                <div class="documentation-title">
+                    ARTWORK
+                </div>
+
+                <a href="anger.html">
+
+                    <img src="image/anger.png"
+                         alt="Anger">
+
+                </a>
+
+            </div>
+
+
+            <!-- DISGUST -->
+
+            <div class="home-item documentation-item">
+
+                <div class="documentation-title">
+                    VIDEOS
+                </div>
+
+                <a href="disgust.html">
+
+                    <img src="image/disgust.png"
+                         alt="Disgust">
+
+                </a>
+
+            </div>
+
+
+            <!-- FEAR -->
+
+            <div class="home-item documentation-item">
+
+                <div class="documentation-title">
+                    ADM PICTURES
+                </div>
+
+                <a href="fear.html">
+
+                    <img src="image/fear.png"
+                         alt="Fear">
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ABOUT
+    ================================= -->
+
+    <section class="about-page"
+             id="aboutSection">
+
+        <div class="about-container">
+
+            <h1>
+                🧠 About This E-Portfolio
+            </h1>
+
+
+            <!-- INTRODUCTION -->
+
+            <div class="about-box">
+
+                <h2>
+                    📚 Welcome to Our E-Portfolio!
+                </h2>
+
+                <p>
+
+                    Welcome to our
+                    <strong>Pre-Calculus E-Portfolio!</strong>
+
+                    This portfolio contains our activities,
+                    projects, documentations, and learning
+                    experiences throughout our Pre-Calculus
+                    journey.
+
+                    It showcases not only the work we completed
+                    but also the knowledge, creativity, and
+                    effort we put into every activity.
+
+                </p>
+
+            </div>
+
+
+            <!-- INSIDE OUT -->
+
+            <div class="about-box">
+
+                <h2>
+                    🎭 Why Inside Out?
+                </h2>
+
+                <p>
+
+                    Inspired by <strong>Inside Out</strong>,
+                    each section of our portfolio represents
+                    a different emotion.
+
+                    These emotions symbolize the different
+                    experiences we encounter while learning—
+                    whether it is the <strong>Joy</strong> of
+                    understanding a difficult lesson, the
+                    <strong>Sadness</strong> of making mistakes,
+                    the <strong>Anger</strong> of struggling
+                    with a problem, the <strong>Disgust</strong>
+                    of encountering challenging tasks, or the
+                    <strong>Fear</strong> of facing something
+                    unfamiliar.
+
+                    <br><br>
+
+                    Just like emotions work together, every
+                    experience contributes to our growth as
+                    learners.
+
+                </p>
+
+            </div>
+
+
+            <!-- PRE CALCULUS -->
+
+            <div class="about-box">
+
+                <h2>
+                    📐 About Pre-Calculus
+                </h2>
+
+                <p>
+
+                    <strong>Pre-Calculus</strong> helps us
+                    develop mathematical reasoning and prepares
+                    us for more advanced mathematics.
+
+                    Through different activities and problems,
+                    we learn to understand functions, equations,
+                    graphs, trigonometry, and other mathematical
+                    concepts.
+
+                    <br><br>
+
+                    More importantly, the knowledge we gain from
+                    Pre-Calculus can be applied to
+                    <strong>real-life situations</strong>.
+                    It helps us develop logical thinking,
+                    problem-solving skills, and mathematical
+                    reasoning that we can use in everyday life
+                    and in future careers.
+
+                </p>
+
+            </div>
+
+
+            <!-- ADVISER -->
+
+            <div class="about-box">
+
+                <h2>
+                    👨‍🏫 Our Adviser
+                </h2>
+
+                <p>
+
+                    <strong>Adviser:</strong>
+
+                    <br>
+
+                    <strong>
+                        Sir Ellyxer B. Javier
+                    </strong>
+
+                    <br><br>
+
+                    We are grateful for the guidance,
+                    patience, and support given to us
+                    throughout our Pre-Calculus journey.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         MEMBERS
+    ================================= -->
+
+    <section class="members-page"
+             id="membersSection">
+
+        <div class="member-content">
+
+            <h1>
+                Our Members
+            </h1>
+
+
+            <div class="member-gallery">
+
+
+                <div class="member-card">
+
+                    <img src="image/ace.jpg"
+                         alt="Ace School ID">
+
+                </div>
+
+
+                <div class="member-card">
+
+                    <img src="image/xavier.jpg"
+                         alt="Xavier School ID">
+
+                </div>
+
+
+                <div class="member-card">
+
+                    <img src="image/winrad.jpg"
+                         alt="Winrad School ID">
+
+                </div>
+
+
+                <div class="member-card">
+
+                    <img src="image/akisha.jpg"
+                         alt="Akisha School ID">
+
+                </div>
+
+
+                <div class="member-card">
+
+                    <img src="image/jhazze.jpg"
+                         alt="Jhazze School ID">
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+<script>
+
+    /* =================================
+       ELEMENTS
+    ================================= */
+
+    const marbleTransition =
+        document.getElementById(
+            "marbleTransition"
+        );
+
+    const homeLink =
+        document.getElementById(
+            "homeLink"
+        );
+
+    const aboutLink =
+        document.getElementById(
+            "aboutLink"
+        );
+
+    const membersLink =
+        document.getElementById(
+            "membersLink"
+        );
+
+    const homeSection =
+        document.getElementById(
+            "homeSection"
+        );
+
+    const aboutSection =
+        document.getElementById(
+            "aboutSection"
+        );
+
+    const membersSection =
+        document.getElementById(
+            "membersSection"
+        );
+
+
+    /* =================================
+       SECTION TRANSITION
+    ================================= */
+
+    function changePage(showSection, activeLink) {
+
+        /* Remove active from all */
+
+        homeLink.classList.remove("active");
+
+        aboutLink.classList.remove("active");
+
+        membersLink.classList.remove("active");
+
+
+        /* Fade current content */
+
+        homeSection.style.opacity = "0";
+
+        aboutSection.style.opacity = "0";
+
+        membersSection.style.opacity = "0";
+
+
+        homeSection.style.transform =
+            "translateY(15px)";
+
+        aboutSection.style.transform =
+            "translateY(15px)";
+
+        membersSection.style.transform =
+            "translateY(15px)";
+
+
+        /* Wait for fade */
+
+        setTimeout(function() {
+
+
+            /* Hide everything */
+
+            homeSection.style.display =
+                "none";
+
+            aboutSection.classList.remove(
+                "show"
+            );
+
+            membersSection.classList.remove(
+                "show"
+            );
+
+
+            /* Show selected */
+
+            if (showSection === homeSection) {
+
+                homeSection.style.display =
+                    "flex";
+
+            }
+
+            else {
+
+                showSection.classList.add(
+                    "show"
+                );
+
+            }
+
+
+            /* Active navigation */
+
+            activeLink.classList.add(
+                "active"
+            );
+
+
+            /* Prepare selected section */
+
+            showSection.style.opacity =
+                "0";
+
+            showSection.style.transform =
+                "translateY(20px)";
+
+
+            /* Animate in */
+
+            requestAnimationFrame(function() {
+
+                requestAnimationFrame(function() {
+
+                    showSection.style.opacity =
+                        "1";
+
+                    showSection.style.transform =
+                        "translateY(0)";
+
+                });
+
+            });
+
+
+        }, 250);
+
+    }
+
+
+    /* =================================
+       HOME BUTTON
+    ================================= */
+
+    homeLink.addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            changePage(
+                homeSection,
+                homeLink
+            );
+
+        }
+    );
+
+
+    /* =================================
+       ABOUT BUTTON
+    ================================= */
+
+    aboutLink.addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            changePage(
+                aboutSection,
+                aboutLink
+            );
+
+        }
+    );
+
+
+    /* =================================
+       MEMBERS BUTTON
+    ================================= */
+
+    membersLink.addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            changePage(
+                membersSection,
+                membersLink
+            );
+
+        }
+    );
+
+
+    /* =================================
+       EMOTION MARBLE TRANSITION
+    ================================= */
+
+    document
+        .querySelectorAll(".home-item a")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const destination =
+                        this.href;
+
+
+                    marbleTransition
+                        .classList
+                        .add("active");
+
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                destination;
+
+                        },
+                        1350
+                    );
+
+                }
+            );
+
+        });
+
+</script>
+
+
+</body>
+
+</html>

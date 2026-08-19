@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Joy | E-Portfolio</title>
+
+    <style>
+        /* =================================
+   BACK BUTTON MARBLE TRANSITION
+================================= */
+
+.back-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+/* Marbles */
+.back-marble {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    
+    transform: scale(0);
+    opacity: 0;
+    
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #fff176 0%,
+            #ffd83d 40%,
+            #ffb300 75%,
+            #e08b00 100%
+        );
+
+    box-shadow:
+        inset -15px -18px 25px rgba(170,100,0,0.3),
+        inset 10px 10px 20px rgba(255,255,255,0.5),
+        0 0 35px rgba(255,220,50,0.8);
+}
+
+/* Different starting positions */
+.back-marble:nth-child(1) {
+    left: -5%;
+    top: 10%;
+}
+
+.back-marble:nth-child(2) {
+    left: 35%;
+    top: -8%;
+}
+
+.back-marble:nth-child(3) {
+    right: -5%;
+    top: 25%;
+}
+
+.back-marble:nth-child(4) {
+    left: 15%;
+    bottom: -8%;
+}
+
+.back-marble:nth-child(5) {
+    right: 15%;
+    bottom: -5%;
+}
+
+
+/* =================================
+   BACK ANIMATION
+================================= */
+
+.back-transition.active {
+    visibility: visible;
+}
+
+.back-transition.active .back-marble {
+    animation:
+        backMarble 0.9s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+.back-transition.active .back-marble:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.back-transition.active .back-marble:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.back-transition.active .back-marble:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.back-transition.active .back-marble:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+
+@keyframes backMarble {
+
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    60% {
+        transform: scale(5) rotate(180deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(12) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+        /* =================================
+           BASIC SETTINGS
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            position: relative;
+
+            background:
+                radial-gradient(
+                    circle at 50% 50%,
+                    #FFF59D 0%,
+                    transparent 45%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #F6C400,
+                    #FFD83D,
+                    #FFB300,
+                    #FFE45C,
+                    #EFA900
+                );
+
+            color: white;
+        }
+
+
+        /* =================================
+           LOCK PAGE WHILE QUESTION IS OPEN
+        ================================= */
+
+        body.math-lock {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+
+        /* =================================
+           MATH CHALLENGE
+        ================================= */
+
+        .math-challenge {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100vw;
+            height: 100vh;
+            min-height: 100dvh;
+
+            z-index: 9999;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 30% 30%,
+                    rgba(255,255,150,0.35),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 70% 70%,
+                    rgba(255,180,0,0.25),
+                    transparent 40%
+                ),
+
+                #FFD83D;
+
+            transition:
+                opacity 0.45s ease,
+                transform 0.45s ease;
+        }
+
+
+        .math-box {
+
+            width: min(90%, 550px);
+
+            padding: 45px 35px;
+
+            text-align: center;
+
+            border-radius: 35px;
+
+            background:
+                rgba(255,255,255,0.25);
+
+            border:
+                3px solid white;
+
+            box-shadow:
+                0 15px 40px
+                rgba(100,70,0,0.35);
+
+            backdrop-filter: blur(12px);
+
+            animation:
+                mathPop 0.6s
+                cubic-bezier(0.22,1.3,0.36,1);
+        }
+
+
+        @keyframes mathPop {
+
+            0% {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+
+        .math-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .math-box h1 {
+
+            color: #5145CD;
+
+            font-size:
+                clamp(25px,5vw,38px);
+
+            margin-bottom: 12px;
+
+            text-shadow:
+                2px 2px 0 white;
+        }
+
+
+        .math-box p {
+
+            color: #5145CD;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+
+        .math-question {
+
+            padding: 18px 10px;
+
+            margin: 20px 0;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.55);
+
+            color: #3d2470;
+
+            font-size:
+                clamp(20px,4vw,30px);
+
+            font-weight: bold;
+
+            box-shadow:
+                inset 0 0 15px
+                rgba(255,255,255,0.5);
+        }
+
+
+        #mathAnswer {
+
+            width: 80%;
+
+            max-width: 300px;
+
+            padding: 13px 18px;
+
+            border:
+                3px solid white;
+
+            border-radius: 20px;
+
+            outline: none;
+
+            text-align: center;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            color: #5145CD;
+
+            background:
+                rgba(255,255,255,0.8);
+
+            margin-bottom: 15px;
+        }
+
+
+        #mathAnswer:focus {
+
+            box-shadow:
+                0 0 15px
+                rgba(81,69,205,0.5);
+        }
+
+
+        #checkAnswer {
+
+            display: block;
+
+            margin: auto;
+
+            padding: 12px 30px;
+
+            border:
+                2px solid white;
+
+            border-radius: 20px;
+
+            background: #5145CD;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease;
+        }
+
+
+        #checkAnswer:hover {
+
+            transform: scale(1.08);
+
+            background: #3d31a8;
+        }
+
+
+        #mathMessage {
+
+            min-height: 25px;
+
+            margin-top: 15px;
+
+            margin-bottom: 0 !important;
+
+            font-size: 16px !important;
+        }
+
+
+        /* =================================
+           HIDE QUESTION
+        ================================= */
+
+        .math-challenge.completed {
+
+            opacity: 0;
+
+            transform: scale(1.08);
+
+            pointer-events: none;
+        }
+
+
+        /* =================================
+           JOY CONTENT
+        ================================= */
+
+        .joy-content {
+
+            position: relative;
+
+            z-index: 5;
+
+            min-height: 100vh;
+
+            padding:
+                90px 40px 60px;
+
+            text-align: center;
+
+            opacity: 0;
+
+            transform: scale(0.88);
+        }
+
+
+        /* Reveal actual Joy page */
+
+        .joy-content.reveal {
+
+            animation:
+                joyReveal 0.7s
+                cubic-bezier(0.22,1.3,0.36,1)
+                forwards;
+        }
+
+
+        @keyframes joyReveal {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+
+            60% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+
+            80% {
+                transform: scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+
+        /* =================================
+           TITLE
+        ================================= */
+
+        .joy-content h1 {
+
+            color: white;
+
+            font-size:
+                clamp(40px,7vw,60px);
+
+            margin-bottom: 35px;
+
+            text-shadow:
+
+                3px 3px 0 #C58A00,
+
+                0 0 20px
+                rgba(255,255,255,0.6);
+        }
+
+
+        /* =================================
+           BACK BUTTON
+        ================================= */
+
+        .back-button {
+
+            position: fixed;
+
+            top: 25px;
+            left: 25px;
+
+            z-index: 10000;
+
+            padding: 8px 18px;
+
+            background:
+                rgba(255,255,255,0.25);
+
+            color: #7A4F00;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            border:
+                2px solid
+                rgba(255,255,255,0.8);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(8px);
+
+            box-shadow:
+                0 4px 15px
+                rgba(120,80,0,0.25);
+
+            transition: 0.3s ease;
+        }
+
+
+        .back-button:hover {
+
+            background: #FFF176;
+
+            color: #6D4500;
+
+            transform: scale(1.08);
+
+            box-shadow:
+                0 0 20px
+                rgba(255,255,255,0.8);
+        }
+
+
+        /* =================================
+           IMAGE GALLERY
+        ================================= */
+
+        .image-gallery {
+
+            width: 100%;
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 25px;
+
+            position: relative;
+
+            z-index: 20;
+        }
+
+
+        /* =================================
+           IMAGE CARD
+        ================================= */
+
+        .image-card {
+
+            height: 230px;
+
+            padding: 8px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.25);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.7);
+
+            backdrop-filter:
+                blur(8px);
+
+            box-shadow:
+
+                0 8px 25px
+                rgba(100,60,0,0.35);
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .image-card:hover {
+
+            transform:
+                translateY(-8px)
+                scale(1.03);
+
+            box-shadow:
+
+                0 12px 30px
+                rgba(255,220,50,0.7);
+        }
+
+
+        /* =================================
+           IMAGES
+        ================================= */
+
+        .image-card img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 14px;
+
+            display: block;
+
+            cursor: pointer;
+        }
+
+
+        /* =================================
+           MOVING MARBLES
+        ================================= */
+
+        .bubbles {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        .bubble {
+
+            position: absolute;
+
+            bottom: -200px;
+
+            border-radius: 50%;
+
+            opacity: 0.95;
+
+            background:
+
+                radial-gradient(
+                    circle at 30% 25%,
+                    rgba(255,255,255,0.98) 0 6%,
+                    rgba(255,255,255,0.60) 7%,
+                    transparent 18%
+                ),
+
+                radial-gradient(
+                    circle at 35% 30%,
+                    #FFF9A6 0%,
+                    #FFE85C 25%,
+                    #FFD21F 55%,
+                    #F5A900 80%,
+                    #D88900 100%
+                );
+
+            border:
+                2px solid
+                rgba(255,255,255,0.75);
+
+            box-shadow:
+
+                inset -18px -20px 30px
+                rgba(190,120,0,0.35),
+
+                inset 12px 12px 25px
+                rgba(255,255,255,0.45),
+
+                0 0 20px
+                rgba(255,220,50,0.8),
+
+                0 0 50px
+                rgba(255,190,0,0.45);
+
+            animation:
+                marbleFloat linear infinite;
+        }
+
+
+        .bubble:nth-child(1) {
+
+            width: 110px;
+            height: 110px;
+
+            left: 5%;
+
+            animation-duration: 14s;
+        }
+
+
+        .bubble:nth-child(2) {
+
+            width: 55px;
+            height: 55px;
+
+            left: 16%;
+
+            animation-duration: 10s;
+
+            animation-delay: 2s;
+        }
+
+
+        .bubble:nth-child(3) {
+
+            width: 150px;
+            height: 150px;
+
+            left: 27%;
+
+            animation-duration: 17s;
+
+            animation-delay: 4s;
+        }
+
+
+        .bubble:nth-child(4) {
+
+            width: 75px;
+            height: 75px;
+
+            left: 40%;
+
+            animation-duration: 12s;
+
+            animation-delay: 1s;
+        }
+
+
+        .bubble:nth-child(5) {
+
+            width: 190px;
+            height: 190px;
+
+            left: 50%;
+
+            animation-duration: 20s;
+
+            animation-delay: 5s;
+        }
+
+
+        .bubble:nth-child(6) {
+
+            width: 65px;
+            height: 65px;
+
+            left: 64%;
+
+            animation-duration: 11s;
+
+            animation-delay: 3s;
+        }
+
+
+        .bubble:nth-child(7) {
+
+            width: 125px;
+            height: 125px;
+
+            left: 74%;
+
+            animation-duration: 16s;
+
+            animation-delay: 6s;
+        }
+
+
+        .bubble:nth-child(8) {
+
+            width: 85px;
+            height: 85px;
+
+            left: 86%;
+
+            animation-duration: 13s;
+
+            animation-delay: 2s;
+        }
+
+
+        .bubble:nth-child(9) {
+
+            width: 45px;
+            height: 45px;
+
+            left: 94%;
+
+            animation-duration: 9s;
+
+            animation-delay: 4s;
+        }
+
+
+        @keyframes marbleFloat {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    translateX(0)
+                    rotate(0deg)
+                    scale(0.85);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.95;
+            }
+
+            25% {
+
+                transform:
+                    translateY(-25vh)
+                    translateX(35px)
+                    rotate(60deg)
+                    scale(1);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-50vh)
+                    translateX(-40px)
+                    rotate(140deg)
+                    scale(1.05);
+            }
+
+            75% {
+
+                transform:
+                    translateY(-75vh)
+                    translateX(30px)
+                    rotate(220deg)
+                    scale(1);
+            }
+
+            90% {
+                opacity: 0.95;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-125vh)
+                    translateX(-25px)
+                    rotate(360deg)
+                    scale(1.1);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =================================
+           LIGHT PARTICLES
+        ================================= */
+
+        .light {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background: white;
+
+            opacity: 0.7;
+
+            box-shadow:
+                0 0 15px white;
+
+            animation:
+                sparkle 5s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        .light:nth-child(10) {
+
+            width: 8px;
+            height: 8px;
+
+            top: 20%;
+            left: 20%;
+        }
+
+
+        .light:nth-child(11) {
+
+            width: 5px;
+            height: 5px;
+
+            top: 35%;
+            left: 70%;
+
+            animation-delay: 1s;
+        }
+
+
+        .light:nth-child(12) {
+
+            width: 7px;
+            height: 7px;
+
+            top: 70%;
+            left: 35%;
+
+            animation-delay: 2s;
+        }
+
+
+        .light:nth-child(13) {
+
+            width: 5px;
+            height: 5px;
+
+            top: 80%;
+            left: 80%;
+
+            animation-delay: 3s;
+        }
+
+
+        @keyframes sparkle {
+
+            0% {
+
+                opacity: 0.2;
+
+                transform: scale(0.7);
+            }
+
+            50% {
+
+                opacity: 0.9;
+
+                transform: scale(1.3);
+            }
+
+            100% {
+
+                opacity: 0.3;
+
+                transform: scale(0.8);
+            }
+        }
+
+
+        /* =================================
+           IMAGE POPUP
+        ================================= */
+
+        .image-popup {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            background:
+                rgba(20,10,0,0.88);
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+
+            cursor: pointer;
+        }
+
+
+        .image-popup.show {
+
+            display: flex;
+        }
+
+
+        .image-popup img {
+
+            max-width: 90vw;
+
+            max-height: 85vh;
+
+            object-fit: contain;
+
+            border-radius: 20px;
+
+            border:
+                4px solid white;
+
+            box-shadow:
+
+                0 0 40px
+                rgba(255,220,50,0.8);
+
+            cursor: default;
+
+            animation:
+                popupImage 0.25s ease;
+        }
+
+
+        @keyframes popupImage {
+
+            from {
+
+                transform: scale(0.7);
+
+                opacity: 0;
+            }
+
+            to {
+
+                transform: scale(1);
+
+                opacity: 1;
+            }
+        }
+
+
+        /* =================================
+           POPUP CLOSE
+        ================================= */
+
+        .popup-close {
+
+            position: absolute;
+
+            top: 20px;
+
+            right: 30px;
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            border:
+                2px solid white;
+
+            background:
+                #FFD83D;
+
+            color:
+                #6B4500;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            z-index: 10000;
+        }
+
+
+        .popup-close:hover {
+
+            transform: scale(1.1);
+
+            background:
+                #FFF176;
+        }
+
+
+        /* =================================
+           TABLET
+        ================================= */
+
+        @media (max-width: 800px) {
+
+            .image-gallery {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+
+        /* =================================
+           PHONE
+        ================================= */
+
+        @media (max-width: 500px) {
+
+            .joy-content {
+
+                padding:
+                    80px 20px 40px;
+            }
+
+
+            .joy-content h1 {
+
+                font-size: 40px;
+
+                margin-bottom: 25px;
+            }
+
+
+            .image-gallery {
+
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+            }
+
+
+            .image-card {
+
+                height: 250px;
+            }
+
+
+            .back-button {
+
+                top: 15px;
+
+                left: 15px;
+
+                font-size: 13px;
+
+                padding:
+                    7px 14px;
+            }
+
+
+            .popup-close {
+
+                top: 15px;
+
+                right: 15px;
+
+                width: 40px;
+
+                height: 40px;
+
+                font-size: 24px;
+            }
+
+
+            .math-box {
+
+                padding: 30px 20px;
+            }
+
+
+            .math-icon {
+
+                font-size: 45px;
+            }
+        }
+        
+
+    </style>
+
+</head>
+
+
+<body class="math-lock">
+    <!-- =================================
+     BACK MARBLE TRANSITION
+================================= -->
+
+<div class="back-transition" id="backTransition">
+
+    <div class="back-marble"></div>
+    <div class="back-marble"></div>
+    <div class="back-marble"></div>
+    <div class="back-marble"></div>
+    <div class="back-marble"></div>
+
+</div>
+
+
+    <!-- =================================
+         MATH CHALLENGE
+    ================================= -->
+
+    <div class="math-challenge"
+         id="mathChallenge">
+
+        <div class="math-box">
+
+            <div class="math-icon">
+                💛
+            </div>
+
+            <h1>
+                Before Entering Joy...
+            </h1>
+
+            <p>
+                Solve this equation:
+            </p>
+
+            <div class="math-question">
+                -2 + 3 × 2(2 + 4) = ?
+            </div>
+
+            <input
+                type="number"
+                id="mathAnswer"
+                placeholder="Your answer"
+                autocomplete="off"
+            >
+
+            <button id="checkAnswer">
+                ENTER
+            </button>
+
+            <p id="mathMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         BACK TO HOME
+    ================================= -->
+<a href="home.html"
+   class="back-button"
+   id="backButton">
+
+    ← Back
+
+</a>
+
+
+    <!-- =================================
+         JOY CONTENT
+    ================================= -->
+
+    <div class="joy-content"
+         id="joyContent">
+
+        <h1>
+            DOCUMENTATIONS
+        </h1>
+
+
+        <!-- =================================
+             IMAGE GALLERY
+        ================================= -->
+
+        <div class="image-gallery">
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy1.jpg"
+                    alt="Joy 1">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy2.jpg"
+                    alt="Joy 2">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy3.webp"
+                    alt="Joy 3">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy4.webp"
+                    alt="Joy 4">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy5.webp"
+                    alt="Joy 5">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy6.webp"
+                    alt="Joy 6">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy7.webp"
+                    alt="Joy 7">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy8.webp"
+                    alt="Joy 8">
+
+            </div>
+
+
+            <div class="image-card">
+
+                <img
+                    src="image/joy/joy9.webp"
+                    alt="Joy 9">
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         MOVING MARBLES
+    ================================= -->
+
+    <div class="bubbles">
+
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+
+    </div>
+
+
+    <!-- =================================
+         IMAGE POPUP
+    ================================= -->
+
+    <div class="image-popup"
+         id="imagePopup">
+
+        <button
+            class="popup-close"
+            id="popupClose">
+
+            ×
+
+        </button>
+
+        <img
+            id="popupImage"
+            src=""
+            alt="Large Joy Image">
+
+    </div>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+        /* =================================
+           IMAGE POPUP
+        ================================= */
+
+        const imageCards =
+            document.querySelectorAll(
+                ".image-card"
+            );
+
+
+        const imagePopup =
+            document.getElementById(
+                "imagePopup"
+            );
+
+
+        const popupImage =
+            document.getElementById(
+                "popupImage"
+            );
+
+
+        const popupClose =
+            document.getElementById(
+                "popupClose"
+            );
+
+
+        imageCards.forEach(
+            function(card) {
+
+                card.addEventListener(
+                    "click",
+                    function() {
+
+                        const image =
+                            card.querySelector(
+                                "img"
+                            );
+
+                        popupImage.src =
+                            image.src;
+
+                        popupImage.alt =
+                            image.alt;
+
+                        imagePopup.classList.add(
+                            "show"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        popupClose.addEventListener(
+            "click",
+            function(event) {
+
+                event.stopPropagation();
+
+                imagePopup.classList.remove(
+                    "show"
+                );
+
+            }
+        );
+
+
+        imagePopup.addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === imagePopup
+                ) {
+
+                    imagePopup.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================
+           MATH CHALLENGE
+        ================================= */
+
+        const mathAnswer =
+            document.getElementById(
+                "mathAnswer"
+            );
+
+
+        const checkAnswer =
+            document.getElementById(
+                "checkAnswer"
+            );
+
+
+        const mathMessage =
+            document.getElementById(
+                "mathMessage"
+            );
+
+
+        const mathChallenge =
+            document.getElementById(
+                "mathChallenge"
+            );
+
+
+        const joyContent =
+            document.getElementById(
+                "joyContent"
+            );
+
+
+        function checkMathAnswer() {
+
+            const answer =
+                mathAnswer.value.trim();
+
+
+            if (answer === "34") {
+
+                mathMessage.textContent =
+                    "✓ Correct! Welcome to Joy! 💛";
+
+                mathMessage.style.color =
+                    "#238B45";
+
+
+                checkAnswer.disabled = true;
+
+                mathAnswer.disabled = true;
+
+
+                setTimeout(
+                    function() {
+
+                        mathChallenge.classList.add(
+                            "completed"
+                        );
+
+
+                        joyContent.classList.add(
+                            "reveal"
+                        );
+
+
+                        document.body.classList.remove(
+                            "math-lock"
+                        );
+
+                    },
+                    500
+                );
+
+
+            } else {
+
+                mathMessage.textContent =
+                    "✗ Not quite! Try again.";
+
+                mathMessage.style.color =
+                    "#D62828";
+
+
+                mathAnswer.value = "";
+
+                mathAnswer.focus();
+
+            }
+
+        }
+
+
+        checkAnswer.addEventListener(
+            "click",
+            checkMathAnswer
+        );
+
+
+        mathAnswer.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    checkMathAnswer();
+
+                }
+
+            }
+        );
+        /* =================================
+   BACK BUTTON TRANSITION
+================================= */
+
+const backButton =
+    document.getElementById("backButton");
+
+const backTransition =
+    document.getElementById("backTransition");
+
+
+backButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    const destination = this.href;
+
+    backTransition.classList.add("active");
+
+    setTimeout(function() {
+
+        window.location.href = destination;
+
+    }, 750);
+
+});
+
+    </script>
+
+
+</body>
+
+</html>

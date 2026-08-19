@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>E-Portfolio | Group 4</title>
+
+    <style>
+
+        /* =========================================
+           BASIC SETTINGS
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            overflow: hidden;
+
+            position: relative;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 50%,
+                    rgba(255,255,255,0.18),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #5145CD,
+                    #3178D9,
+                    #55B9E8,
+                    #62C36B,
+                    #FFD83D,
+                    #EF524C
+                );
+
+            background-size: 300% 300%;
+
+            animation:
+                backgroundMove 12s ease infinite;
+        }
+
+
+        /* =========================================
+           BACKGROUND MOVEMENT
+        ========================================= */
+
+        @keyframes backgroundMove {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+
+        /* =========================================
+           BACKGROUND MARBLES
+        ========================================= */
+
+        .marbles {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        .marble {
+
+            position: absolute;
+
+            bottom: -200px;
+
+            border-radius: 50%;
+
+            opacity: 0.75;
+
+            background:
+
+                radial-gradient(
+                    circle at 30% 25%,
+                    rgba(255,255,255,0.95) 0%,
+                    rgba(255,255,255,0.5) 8%,
+                    transparent 20%
+                ),
+
+                radial-gradient(
+                    circle at 35% 30%,
+                    var(--c1),
+                    var(--c2)
+                );
+
+            border:
+                2px solid
+                rgba(255,255,255,0.5);
+
+            box-shadow:
+
+                inset -15px -18px 25px
+                rgba(0,0,0,0.18),
+
+                inset 10px 10px 20px
+                rgba(255,255,255,0.35),
+
+                0 0 35px
+                rgba(255,255,255,0.3);
+
+            animation:
+                floatMarble linear infinite;
+        }
+
+
+        .marble:nth-child(1) {
+
+            --c1: #FFF176;
+            --c2: #FFB300;
+
+            width: 140px;
+            height: 140px;
+
+            left: 4%;
+
+            animation-duration: 15s;
+        }
+
+
+        .marble:nth-child(2) {
+
+            --c1: #82B1FF;
+            --c2: #2979FF;
+
+            width: 80px;
+            height: 80px;
+
+            left: 18%;
+
+            animation-duration: 11s;
+
+            animation-delay: 2s;
+        }
+
+
+        .marble:nth-child(3) {
+
+            --c1: #EA80FC;
+            --c2: #7C4DFF;
+
+            width: 180px;
+            height: 180px;
+
+            left: 32%;
+
+            animation-duration: 18s;
+
+            animation-delay: 4s;
+        }
+
+
+        .marble:nth-child(4) {
+
+            --c1: #69F0AE;
+            --c2: #00C853;
+
+            width: 100px;
+            height: 100px;
+
+            left: 55%;
+
+            animation-duration: 13s;
+
+            animation-delay: 1s;
+        }
+
+
+        .marble:nth-child(5) {
+
+            --c1: #FF8A80;
+            --c2: #F44336;
+
+            width: 155px;
+            height: 155px;
+
+            left: 70%;
+
+            animation-duration: 16s;
+
+            animation-delay: 5s;
+        }
+
+
+        .marble:nth-child(6) {
+
+            --c1: #B3E5FC;
+            --c2: #0288D1;
+
+            width: 65px;
+            height: 65px;
+
+            left: 88%;
+
+            animation-duration: 10s;
+
+            animation-delay: 3s;
+        }
+
+
+        @keyframes floatMarble {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    translateX(0)
+                    rotate(0deg)
+                    scale(0.8);
+
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.75;
+            }
+
+            30% {
+
+                transform:
+                    translateY(-30vh)
+                    translateX(35px)
+                    rotate(80deg)
+                    scale(1);
+            }
+
+            55% {
+
+                transform:
+                    translateY(-60vh)
+                    translateX(-40px)
+                    rotate(180deg)
+                    scale(1.08);
+            }
+
+            80% {
+
+                transform:
+                    translateY(-90vh)
+                    translateX(30px)
+                    rotate(280deg)
+                    scale(0.95);
+            }
+
+            100% {
+
+                transform:
+                    translateY(-125vh)
+                    translateX(-20px)
+                    rotate(360deg)
+                    scale(1.1);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================================
+           SPARKLES
+        ========================================= */
+
+        .sparkle {
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            box-shadow:
+                0 0 15px white;
+
+            animation:
+                sparkleAnimation
+                3s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        .sparkle:nth-child(7) {
+            top: 15%;
+            left: 15%;
+        }
+
+        .sparkle:nth-child(8) {
+            top: 25%;
+            right: 18%;
+            animation-delay: 1s;
+        }
+
+        .sparkle:nth-child(9) {
+            bottom: 20%;
+            left: 22%;
+            animation-delay: 2s;
+        }
+
+        .sparkle:nth-child(10) {
+            bottom: 15%;
+            right: 25%;
+            animation-delay: 1.5s;
+        }
+
+        .sparkle:nth-child(11) {
+            top: 50%;
+            left: 8%;
+            animation-delay: 0.5s;
+        }
+
+
+        @keyframes sparkleAnimation {
+
+            0% {
+
+                opacity: 0.2;
+
+                transform:
+                    scale(0.6);
+            }
+
+            50% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1.4);
+            }
+
+            100% {
+
+                opacity: 0.3;
+
+                transform:
+                    scale(0.8);
+            }
+        }
+
+
+        /* =========================================
+           MAIN COVER
+        ========================================= */
+
+        .cover {
+
+            position: relative;
+
+            z-index: 10;
+
+            width: min(90%, 850px);
+
+            padding: 55px 60px;
+
+            text-align: center;
+
+            background:
+                rgba(255,255,255,0.18);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.55);
+
+            border-radius: 40px;
+
+            backdrop-filter:
+                blur(15px);
+
+            -webkit-backdrop-filter:
+                blur(15px);
+
+            box-shadow:
+
+                0 25px 70px
+                rgba(0,0,0,0.25),
+
+                inset 0 0 30px
+                rgba(255,255,255,0.12);
+
+            animation:
+                coverAppear
+                1s
+                cubic-bezier(0.22,1.2,0.36,1)
+                forwards;
+        }
+
+
+        @keyframes coverAppear {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.75)
+                    translateY(40px);
+            }
+
+            70% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1.03)
+                    translateY(-5px);
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           LABEL
+        ========================================= */
+
+        .portfolio-label {
+
+            display: inline-block;
+
+            padding:
+                8px 20px;
+
+            margin-bottom: 15px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.25);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.6);
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================
+           TITLE
+        ========================================= */
+
+        .cover h1 {
+
+            font-size:
+                clamp(50px, 9vw, 100px);
+
+            font-weight: bold;
+
+            color: white;
+
+            letter-spacing: 3px;
+
+            text-shadow:
+
+                4px 4px 0 #5145CD,
+
+                0 8px 20px
+                rgba(0,0,0,0.25);
+
+            line-height: 1;
+        }
+
+
+        /* =========================================
+           GROUP
+        ========================================= */
+
+        .group {
+
+            margin-top: 18px;
+
+            font-size:
+                clamp(20px, 4vw, 30px);
+
+            font-weight: bold;
+
+            color: #FFD83D;
+
+            text-shadow:
+                2px 2px 5px
+                rgba(0,0,0,0.35);
+        }
+
+
+        /* =========================================
+           SUBJECT
+        ========================================= */
+
+        .subject {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding:
+                12px 30px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(81,69,205,0.75);
+
+            border:
+                2px solid
+                rgba(255,255,255,0.8);
+
+            color: white;
+
+            font-size:
+                clamp(18px, 3vw, 24px);
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            box-shadow:
+
+                0 8px 20px
+                rgba(0,0,0,0.2),
+
+                inset 0 0 15px
+                rgba(255,255,255,0.15);
+        }
+
+
+        /* =========================================
+           DIVIDER
+        ========================================= */
+
+        .divider {
+
+            width: 70%;
+
+            height: 2px;
+
+            margin:
+                28px auto 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,0.8),
+                    transparent
+                );
+        }
+
+
+        /* =========================================
+           ADVISER
+        ========================================= */
+
+        .adviser {
+
+            color: white;
+
+            font-size:
+                clamp(15px, 2.5vw, 19px);
+
+            font-weight: bold;
+
+            text-shadow:
+                1px 2px 4px
+                rgba(0,0,0,0.3);
+        }
+
+
+        .adviser span {
+
+            color: #FFF176;
+        }
+
+
+        /* =========================================
+           ENTER BUTTON
+        ========================================= */
+
+        .enter-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-top: 32px;
+
+            padding:
+                15px 45px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #EF524C,
+                    #F44336
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            border-radius: 50px;
+
+            border:
+                3px solid white;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.25);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .enter-arrow {
+
+            font-size: 22px;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+
+        .enter-btn:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #FFD83D,
+                    #FFB300
+                );
+
+            color:
+                #5145CD;
+
+            transform:
+                translateY(-4px)
+                scale(1.06);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,0,0,0.3),
+
+                0 0 25px
+                rgba(255,255,255,0.5);
+        }
+
+
+        .enter-btn:hover .enter-arrow {
+
+            transform:
+                translateX(6px);
+        }
+
+
+        /* =========================================
+           ENTER TRANSITION SCREEN
+        ========================================= */
+
+        .enter-transition {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 99999;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            visibility: hidden;
+        }
+
+
+        .enter-transition.active {
+
+            visibility: visible;
+        }
+
+
+        /* =========================================
+           TRANSITION MARBLES
+        ========================================= */
+
+        .transition-marble {
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            transform:
+                scale(0);
+
+            opacity: 0;
+
+            background:
+
+                radial-gradient(
+                    circle at 30% 25%,
+                    rgba(255,255,255,0.95) 0%,
+                    rgba(255,255,255,0.5) 8%,
+                    transparent 20%
+                ),
+
+                radial-gradient(
+                    circle at 35% 30%,
+                    var(--tc1),
+                    var(--tc2)
+                );
+
+            border:
+                2px solid
+                rgba(255,255,255,0.8);
+
+            box-shadow:
+
+                inset -18px -20px 30px
+                rgba(0,0,0,0.25),
+
+                inset 12px 12px 25px
+                rgba(255,255,255,0.45),
+
+                0 0 30px
+                rgba(255,255,255,0.7);
+        }
+
+
+        /* MARBLE COLORS */
+
+        .transition-marble:nth-child(1) {
+
+            --tc1: #FFF176;
+            --tc2: #FFB300;
+
+            left: -5%;
+            top: 10%;
+        }
+
+
+        .transition-marble:nth-child(2) {
+
+            --tc1: #82B1FF;
+            --tc2: #2979FF;
+
+            left: 30%;
+            top: -10%;
+        }
+
+
+        .transition-marble:nth-child(3) {
+
+            --tc1: #EA80FC;
+            --tc2: #7C4DFF;
+
+            right: -5%;
+            top: 20%;
+        }
+
+
+        .transition-marble:nth-child(4) {
+
+            --tc1: #69F0AE;
+            --tc2: #00C853;
+
+            left: 10%;
+            bottom: -10%;
+        }
+
+
+        .transition-marble:nth-child(5) {
+
+            --tc1: #FF8A80;
+            --tc2: #F44336;
+
+            right: 15%;
+            bottom: -5%;
+        }
+
+
+        .transition-marble:nth-child(6) {
+
+            --tc1: #B3E5FC;
+            --tc2: #0288D1;
+
+            left: 45%;
+            bottom: -10%;
+        }
+
+
+        /* =========================================
+           TRANSITION ANIMATION
+        ========================================= */
+
+        .enter-transition.active .transition-marble {
+
+            animation:
+                enterMarble
+                1.15s
+                cubic-bezier(0.22,1,0.36,1)
+                forwards;
+        }
+
+
+        .enter-transition.active
+        .transition-marble:nth-child(2) {
+
+            animation-delay:
+                0.06s;
+        }
+
+
+        .enter-transition.active
+        .transition-marble:nth-child(3) {
+
+            animation-delay:
+                0.12s;
+        }
+
+
+        .enter-transition.active
+        .transition-marble:nth-child(4) {
+
+            animation-delay:
+                0.18s;
+        }
+
+
+        .enter-transition.active
+        .transition-marble:nth-child(5) {
+
+            animation-delay:
+                0.24s;
+        }
+
+
+        .enter-transition.active
+        .transition-marble:nth-child(6) {
+
+            animation-delay:
+                0.30s;
+        }
+
+
+        @keyframes enterMarble {
+
+            0% {
+
+                transform:
+                    scale(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+
+            15% {
+
+                opacity: 1;
+            }
+
+
+            45% {
+
+                transform:
+                    scale(3.5)
+                    rotate(100deg);
+
+                opacity: 1;
+            }
+
+
+            75% {
+
+                transform:
+                    scale(7)
+                    rotate(220deg);
+
+                opacity: 1;
+            }
+
+
+            100% {
+
+                transform:
+                    scale(13)
+                    rotate(360deg);
+
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .cover {
+
+                width: 92%;
+
+                padding:
+                    40px 22px;
+
+                border-radius: 30px;
+            }
+
+
+            .portfolio-label {
+
+                font-size: 11px;
+
+                letter-spacing: 2px;
+
+                padding:
+                    7px 15px;
+            }
+
+
+            .cover h1 {
+
+                font-size:
+                    clamp(45px, 14vw, 70px);
+            }
+
+
+            .group {
+
+                font-size: 21px;
+            }
+
+
+            .subject {
+
+                margin-top: 20px;
+
+                padding:
+                    10px 20px;
+
+                font-size: 17px;
+            }
+
+
+            .divider {
+
+                width: 85%;
+
+                margin:
+                    22px auto 17px;
+            }
+
+
+            .adviser {
+
+                font-size: 14px;
+
+                line-height: 1.5;
+            }
+
+
+            .enter-btn {
+
+                padding:
+                    13px 35px;
+
+                font-size: 17px;
+            }
+
+
+            .marble:nth-child(3) {
+
+                width: 120px;
+                height: 120px;
+            }
+
+
+            .marble:nth-child(5) {
+
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         BACKGROUND MARBLES
+    ========================================= -->
+
+    <div class="marbles">
+
+        <div class="marble"></div>
+
+        <div class="marble"></div>
+
+        <div class="marble"></div>
+
+        <div class="marble"></div>
+
+        <div class="marble"></div>
+
+        <div class="marble"></div>
+
+
+        <div class="sparkle"></div>
+
+        <div class="sparkle"></div>
+
+        <div class="sparkle"></div>
+
+        <div class="sparkle"></div>
+
+        <div class="sparkle"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN COVER
+    ========================================= -->
+
+    <main class="cover">
+
+        <div class="portfolio-label">
+
+            PRE-CALCULUS • E-PORTFOLIO
+
+        </div>
+
+
+        <h1>
+
+            E-Portfolio
+
+        </h1>
+
+
+        <div class="group">
+
+            Group 4
+
+        </div>
+
+
+        <div class="subject">
+
+            PRE-CALCULUS
+
+        </div>
+
+
+        <div class="divider"></div>
+
+
+        <div class="adviser">
+
+            Adviser:
+
+            <span>
+                Sir Ellyxer B. Javier
+            </span>
+
+        </div>
+
+
+        <a
+            href="home.html"
+            class="enter-btn"
+            id="enterButton">
+
+            ENTER
+
+            <span class="enter-arrow">
+                →
+            </span>
+
+        </a>
+
+    </main>
+
+
+    <!-- =========================================
+         ENTER TRANSITION
+    ========================================= -->
+
+    <div
+        class="enter-transition"
+        id="enterTransition">
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+        <div class="transition-marble"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        const enterButton =
+            document.getElementById(
+                "enterButton"
+            );
+
+
+        const enterTransition =
+            document.getElementById(
+                "enterTransition"
+            );
+
+
+        enterButton.addEventListener(
+            "click",
+            function(event) {
+
+                /* Stop the normal link */
+
+                event.preventDefault();
+
+
+                /* Get destination */
+
+                const destination =
+                    this.href;
+
+
+                /* Start marble transition */
+
+                enterTransition.classList.add(
+                    "active"
+                );
+
+
+                /* Go to Home */
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            destination;
+
+                    },
+                    850
+                );
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
